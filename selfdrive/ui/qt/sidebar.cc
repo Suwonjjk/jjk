@@ -50,12 +50,12 @@ void Sidebar::mousePressEvent(QMouseEvent *event) {
 
 void Sidebar::update(const UIState &s) {
   if (s.sm->frame % (6*UI_FREQ) == 0) {
-    connect_str = "OFFLINE";
+    connect_str = "연결안됨";
     connect_status = warning_color;
     auto last_ping = params.get<float>("LastAthenaPingTime");
     if (last_ping) {
       bool online = nanos_since_boot() - *last_ping < 70e9;
-      connect_str = online ? "ONLINE" : "ERROR";
+      connect_str = online ? "연결됨" : "에러";
       connect_status = online ? good_color : danger_color;
     }
     repaint();
@@ -112,7 +112,7 @@ void Sidebar::paintEvent(QPaintEvent *event) {
     p.drawText(r, Qt::AlignCenter, network_type[net_type]);
 
   // metrics
-  drawMetric(p, "온도", QString("%1°C").arg(temp_val), temp_status, 338);
-  drawMetric(p, panda_str, "", panda_status, 518);
-  drawMetric(p, "CONNECT\n" + connect_str, "", connect_status, 676);
+  drawMetric(p, "이온 온도", QString("%1°C").arg(temp_val), temp_status, 338);
+  drawMetric(p, panda_str, "", panda_status, 338);
+  drawMetric(p, "네트워크\n" + connect_str, "", connect_status, 338);
 }
