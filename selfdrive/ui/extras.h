@@ -13,7 +13,7 @@ static void ui_draw_extras_limit_speed(UIState *s)
 
     if(activeNDA > 0)
     {
-        int w = 120;
+       int w = 120;
         int h = 54;
         int x = (s->viz_rect.w + (bdr_s*2))/2 - w/2;
         int y = 40;
