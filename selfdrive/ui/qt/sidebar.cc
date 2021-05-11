@@ -26,7 +26,7 @@ void Sidebar::drawMetric(QPainter &p, const QString &label, const QString &val, 
     const QRect r = QRect(rect.x() + 35, rect.y(), rect.width() - 50, rect.height());
     p.drawText(r, Qt::AlignCenter, label);
   } else {
-    configFont(p, "Open Sans", 58, 500);
+    configFont(p, "Open Sans", 35, 500);
     p.drawText(rect.x() + 50, rect.y() + 71, val);
     configFont(p, "Open Sans", 35, 400);
     p.drawText(rect.x() + 50, rect.y() + 50 + 77, label);
@@ -102,7 +102,7 @@ void Sidebar::paintEvent(QPaintEvent *event) {
 
   // network
   p.drawImage(58, 196, signal_imgs[strength]);
-  configFont(p, "Open Sans", 30, 400);
+  configFont(p, "Open Sans", 35, 400);
   p.setPen(QColor(0xff, 0xff, 0xff));
   const QRect r = QRect(0, 247, event->rect().width(), 50);
 
@@ -113,6 +113,6 @@ void Sidebar::paintEvent(QPaintEvent *event) {
 
   // metrics
   drawMetric(p, "이온 온도", QString("%1°C").arg(temp_val), temp_status, 338);
-  drawMetric(p, panda_str, "", panda_status, 338);
-  drawMetric(p, "네트워크\n" + connect_str, "", connect_status, 338);
+  drawMetric(p, panda_str, "", panda_status, 518);
+  drawMetric(p, "네트워크\n" + connect_str, "", connect_status, 676);
 }
