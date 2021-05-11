@@ -573,13 +573,14 @@ static void bb_ui_draw_basic_info(UIState *s)
 
     int mdps_bus = scene->car_params.getMdpsBus();
     int scc_bus = scene->car_params.getSccBus();
+    bool has_hda = scene->car_params.getHasHda();
 
-    snprintf(str, sizeof(str), "SR(%.2f) SRC(%.2f) SAD(%.2f) AO(%.2f/%.2f) MDPS(%d) SCC(%d)%s%s", scene->controls_state.getSteerRatio(),
+    snprintf(str, sizeof(str), "SR(%.2f) SRC(%.2f) SAD(%.2f) AO(%.2f/%.2f) MDPS(%d) SCC(%d) HDA(%d)%s%s", scene->controls_state.getSteerRatio(),
                                                         scene->controls_state.getSteerRateCost(),
                                                         scene->controls_state.getSteerActuatorDelay(),
                                                         scene->live_params.getAngleOffsetDeg(),
                                                         scene->live_params.getAngleOffsetAverageDeg(),
-                                                        mdps_bus, scc_bus,
+                                                        mdps_bus, scc_bus, has_hda ? 1 : 0,
                                                         sccLogMessage.size() > 0 ? ", " : "",
                                                         sccLogMessage.c_str()
                                                         );
@@ -1113,6 +1114,8 @@ void ui_nvg_init(UIState *s) {
 	{"brake", "../assets/img_brake_disc.png"},
 	{"autohold_warning", "../assets/img_autohold_warning.png"},
 	{"autohold_active", "../assets/img_autohold_active.png"},
+	{"img_nda", "../assets/img_nda.png"},
+	{"img_hda", "../assets/img_hda.png"},
   };
   for (auto [name, file] : images) {
     s->images[name] = nvgCreateImage(s->vg, file, 1);
