@@ -11,7 +11,7 @@
 #include "selfdrive/hardware/hw.h"
 #include "ui.h"
 #include "paint.h"
-#include "qt_window.h"
+#include "qt/qt_window.h"
 #include "dashcam.h"
 
 #define BACKLIGHT_DT 0.25
