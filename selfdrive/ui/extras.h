@@ -16,7 +16,7 @@ static void ui_draw_extras_limit_speed(UIState *s)
         int w = 120;
         int h = 54;
         int x = (s->viz_rect.w + (bdr_s*2))/2 - w/2 - 15;
-        int y = 40;
+        int y = 40 - 15;
 
         const char* img = activeNDA == 1 ? "img_nda" : "img_hda";
         ui_draw_image(s, {x, y, w, h}, img, 1.f);
